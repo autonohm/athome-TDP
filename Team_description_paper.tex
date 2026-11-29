@@ -68,7 +68,7 @@
 
 \title{AutonOhm Dahoam Team Description Paper}
 \author{Andreas Funk et al.}% \and Elena Schnele \and Viktor Petrenko}% \and Viktor Petrenko \and Lea Kempf \and Sam Pelz \and Franz Schirmer \and Lenny Kossky \and Christoph Ruff}
-%\institute{Laboratory for mobile robotics Ohm Innovation Center, Technische Hochschule Nürnberg Georg Simon Ohm, \\ Brucknerstraße 11, 90429 Nürnberg, Germany, \texttt{https://www.th-nuernberg.de/fakultaeten/efi/forschung-an-der-fakultaet-efi/forschungsaktive-labore/mobile-robotik/robocup-home/}}
+%\institute{Laboratory for mobile robotics Ohm Innovation Center, Technische Hochschule Nuremberg Georg Simon Ohm, \\ Brucknerstraße 11, 90429 Nuremberg, Germany, \texttt{https://www.th-nuernberg.de/fakultaeten/efi/forschung-an-der-fakultaet-efi/forschungsaktive-labore/mobile-robotik/robocup-home/}}
 
 \begin{document}
 
@@ -76,77 +76,42 @@
 
    \parbox[t]{\dimexpr\textwidth-1.5em\relax}{%
        \centering
-	    Laboratory for mobile robotics Ohm Innovation Center\\Technische Hochschule Nürnberg Georg Simon Ohm,\\Brucknerstraße 11, 90429 Nürnberg, Germany,
+	    Laboratory for mobile robotics Ohm Innovation Center\\Technische Hochschule Nuremberg Georg Simon Ohm,\\Brucknerstraße 11, 90429 Nuremberg, Germany,
        \href{https://www.th-nuernberg.de/en/faculties/efi/research/laboratories-actively-involved-in-research/mobile-robotics/robocup-home/}
    	    {\texttt{https://www.th-nuernberg.de/en/faculties/efi/research/\allowbreak laboratories-actively-involved-in-research/\allowbreak mobile-robotics/robocup-home/}}
     }
 
 \begin{abstract}
 
-    This paper presents developments of autonOhm Dahoam, a student team from Technische Hochschule Nürnberg Georg Simon Ohm, for participation in RoboCup@Home 2027 in Nürnberg. In cooperation with the company isento in Nürnberg, the team uses the open-source pib (printable intelligent bot) as the foundation for its robot Georg.
+    This paper presents the development of the newly founded autonOhm Dahoam team, a student team from Technische Hochschule Nuremberg Georg Simon Ohm, for participation in RoboCup@Home 2027 in Nuremberg. In cooperation with isento, a Nuremberg software company, the team uses the open-source platform pib (printable intelligent bot) as the foundation for its robot, Georg.
 
-    The team's objective is to transform the original humanoid upper-body platform into a mobile household assistance robot. To achieve this, we develop custom mechanical components, an omnidirectional mobile platform, and a modular ROS~2-based software architecture. Further development efforts address autonomous navigation, multimodal human-robot interaction, object detection, and dexterous manipulation.
+    The team's objective is to transform the original humanoid upper-body platform into a mobile domestic assistance robot. To achieve this, the team develops custom mechanical components, an omnidirectional mobile platform, and a modular ROS 2-based software architecture. Further development efforts address implementing autonomous navigation, multimodal human-robot interaction, object detection, and dexterous manipulation.
 
-    This paper describes the team's technical approaches, individual contributions, research approaches and current development progress towards a versatile robotic system for domestic environments.
+    This paper describes the team's technical approaches, individual contributions, research activities, and current development progress towards a versatile robotic system for domestic environments.
  
 \end{abstract}
 
 \section{Introduction}
 
-    Team autonOhm Dahoam was founded in April 2026 at Technische Hochschule Nürnberg Georg Simon Ohm with the goal of developing a domestic service robot for the RoboCup@Home league. This is therefore our first application to participate in RoboCup@Home. We see participation in RoboCup@Home as a valuable opportunity to gain practical experience, deepen our knowledge, and further develop our skills in the field of mobile robotics. The team consists of students from different technical fields. The robot, is named Georg after the university's namesake Georg Simon Ohm. It is based on the open-source pib platform developed by the company isento in Nürnberg.
+    Team autonOhm Dahoam was founded in April 2026 at Technische Hochschule Nuremberg Georg Simon Ohm with the goal of developing a domestic service robot for the RoboCup@Home league. This marks our first application to participate in RoboCup@Home. We see participation in RoboCup@Home as a valuable opportunity to gain practical experience, deepen our knowledge, and further develop our skills in the field of mobile robotics.
 
     \newpage
 
-    The original pib platform consists of a humanoid upper body equipped with articulated arms and hands. However, it lacks autonomous mobility and the ability to adjust its working height, limiting its applicability in typical household environments. Our development therefore focuses on extending the platform with a mobile base and a custom lower-body mechanism. These modifications aim to expand the robot's workspace and enable interaction with objects at different heights, from floor level to elevated surfaces. Using the pib as a foundation, we take the opportunity to support regional development in mobile robotics. Our vision is to develop a assistance robot capable of supporting people in typical domestic environments.
+    The team consists of students from various technical disciplines. The robot, named Georg after the university's namesake, Georg Simon Ohm, is based on the open-source platform pib developed by isento in Nuremberg. While using pib as a foundation, the team independently develops and integrates its own hardware and software extensions. Our long-term vision is to develop an assistance robot capable of supporting people in typical domestic environments.
 
-    Beyond the mechanical extensions, we focus on integrating the capabilities required for domestic service robotics into a coherent system. Our approach combines a modular ROS~2-based software architecture with autonomous navigation, multimodal human-robot interaction, and environmental perception. In parallel, our research addresses dexterous object manipulation through grasp generation and the development of flexible tactile sensing technologies. These research efforts aim to improve the robot's ability to interact with objects and perform manipulation tasks in unstructured environments.
+    The original pib consists of a humanoid upper body equipped with articulated arms and hands. However, it lacks autonomous mobility and the ability to adjust its working height, which limits its applicability in typical household environments. Our development therefore focuses on extending the platform with a mobile base and a human-like lower-body mechanism. These modifications aim to expand the robot's workspace and enable it to interact with objects at different heights, ranging from floor level to elevated surfaces.
+
+    Beyond these mechanical extensions, we focus on integrating the capabilities required for domestic service robotics into a coherent system. Our approach combines a modular ROS 2-based software architecture with autonomous navigation, multimodal human-robot interaction, and environmental perception. In parallel, our research addresses dexterous object manipulation through grasp generation and the development of a flexible tactile sensing technology. These research efforts aim to improve the robot's ability to interact with objects and perform manipulation tasks in unstructured environments.
 
 \section{Software}
 
-    \pdfbookmark[1]{Software Architecture}{Software Architecture}
+    Georgs software architecture is based on ROS~2 Jazzy and follows a modular design. The open-source pib-backend project provides the foundation for the original robot functionality. Building on this foundation, the team integrates existing packages from pib-backend and develops additional ROS~2 packages to implement new capabilities, including autonomous navigation, human-robot interaction, object detection, and grasping.
 
-    \subsection{Software Architecture}
-
-        Georg's software architecture is based on ROS~2 Jazzy and follows a modular design. The open-source pib-backend project provides the foundation for the original robot functionality. Building on this foundation, the team integrates existing packages from pib-backend and develops additional ROS~2 packages to implement new capabilities, including autonomous navigation, human-robot interaction, object detection, and grasping.
-
-        The Task Manager, developed entirely by the team, serves as the central orchestration component and invokes the individual modules according to the current mission. Communication between software components is handled exclusively through ROS~2. Each software package has its own Dockerfile and Docker Compose configuration, allowing individual components to be configured and deployed separately. This structure facilitates collaborative development while integrating all components into a unified software system.
-
-    \pdfbookmark[1]{Task Manager}{Task Manager}
-
-    \subsection{Task Manager}
-
-        The ROS~2-based~\cite{ros2} Task Manager has been implemented to allow a modular and flexible addition of tasks and missions. The tasks, such as navigation, speech recognition and gestures, are based on ROS~2 actions, which provide continuous feedback and allow a running task to be interrupted at any time~\cite{ros2actions}. The Task Manager was implemented in two versions: an asynchronous version and one based on behaviour trees~\cite{behaviourtree}. The two versions were implemented using the Python packages \texttt{asyncio}~\cite{asyncio} and \texttt{py\_trees}~\cite{pytrees}, respectively.
-
-        \newpage
-
-        The missions are composed of a series of tasks, each of which receives parameters according to its goal. Each task can be given a predefined priority, which determines its retry behaviour: LOW tasks are discarded after a failure, MID tasks are retried after a pause, HIGH tasks are retried immediately up to a user-defined number of attempts, and CRITICAL tasks cancel the mission once all attempts have failed. The progress of the mission is displayed in the terminal. The behaviour tree variant also allows a chosen mission to be visualized as a graph, which serves as a helpful tool for troubleshooting~\cite{dotgraph}. Both variants were validated in a simulated environment in Isaac Sim~\cite{isaacsim}. They behave equivalently under normal conditions but differ in their error propagation.
-
-    \pdfbookmark[1]{Human Robot Interaction}{Human Robot Interaction}
-
-    \subsection{Human Robot Interaction}
-
-    	\subsubsection{Human Robot Interface}
-
-            The robot's head contains a display that shows two stylized eyes. Their size, shape, and blinking change with the robot's emotional state. The eyes follow the operator by shifting according to the person's position. We chose this gaze-following design because social gaze is a central cue in human-robot interaction~\cite{admoni2017}, and robot faces that follow a person's gaze have been rated as more engaging, more human-like, and more likable~\cite{willemse2018}. When spoken answer is not possible or not understood, the display switches to a yes/no question or an on-screen keyboard for free text input. Requiring explicit confirmation before executing an uncertain action has been shown to increase user trust in the robot~\cite{heriotwatt2023}. Gestures further support natural interaction.~\cite{salem2011}. The robot uses pointing gestures to direct attention to relevant objects or locations, and waving to initiate or conclude an interaction. All gestures are synchronized with speech and gaze to avoid ambiguity, as multi-modal communication combining verbal and gestural cues has been shown to improve perceived naturalness in human robot interaction~\cite{salem2011}~\cite{mutlu2009}.
-
-        \subsubsection{Speech Integration}
-
-            The robot's speech capabilities are based on existing software components from the open-source pib-backend project~\cite{pibbackend}, avoiding the need to reimplement established speech processing functionality. The original pib-backend architecture relies on cloud-based Large Language Models for language processing, which will not be incorporated, as the robot is meant to function entirely without an internet connection.The speech pipeline consists of speech recognition, language processing and speech synthesis. Incoming speech is transcribed locally using faster-whisper~\cite{whisper}. Processing text can be done by locally hosted LLMs running through Ollama~\cite{ollama} and responses are converted into speech using Supertonic 3~\cite{supertonic3}. All models run locally on the robot's main computer, an NVIDIA Jetson thor. The speech components are integrated into the team's task management system. Each functionality can be invoked independently as required by the current mission, allowing speech recognition, language processing and speech synthesis to be flexibly combined with other robot tasks.
+    The Task Manager, developed entirely by the team, serves as the central orchestration component and invokes the individual modules according to the current mission. Communication between software components is handled exclusively through ROS~2. Each software package has its own Dockerfile and Docker Compose configuration, allowing individual components to be configured and deployed separately. This structure facilitates collaborative development while integrating all components into a unified software system.
 
     \newpage
 
-    \pdfbookmark[1]{Object Detection}{Object Detection}
-
-    \subsection{Object Detection}
-
-        The object detection model was developed using YOLOv8n~\cite{Redmon2016}, provided by the Ultralytics framework~\cite{ultralytics_yolov8}. A custom dataset containing 26 object classes was created based on the requirements of the RoboCup@Home competition. To expand the range of detactable objects, selected classes were supplemented with data from the COCO dataset~\cite{coco_dataset}. A pretrained YOLOv8n model was then fine-tuned on the resulting dataset. YOLOv8n was selected due to its balance between detection accuracy and inference speed. The evaluation of the model showed a precision of 0.59, a recall of 0.58, and a mean Average Precision (mAP@0.5) of 0.61. These metrics provide an indication of the model’s ability to detect the target objects and correctly classify them.
-
-    
-    \pdfbookmark[1]{Software Packages}{Software Packages}
-
-    \subsection{Software Packages}
-
-        In order to facilitate collaborative development of subsystems a standard software package format was developed. A bash script manages packages by iterating over folders prefixed with \texttt{pkg\_}, executing \texttt{docker compose -p georg <command>} in each, with the user-specified command taken from its arguments.
+    In order to facilitate collaborative development of subsystems a standard software package format was developed. A bash script manages packages by iterating over folders prefixed with \texttt{pkg\_}, executing \texttt{docker compose -p georg <command>} in each, with the user-specified command taken from its arguments.
         \\
         A package is structured as follows:
 
@@ -196,6 +161,34 @@
             \item readme overview of what a package does simplifies understanding the system as a whole
         \end{itemize}
 
+    \pdfbookmark[1]{Task Manager}{Task Manager}
+
+    \subsection{Task Manager}
+
+        The ROS~2-based~\cite{ros2} Task Manager has been implemented to allow a modular and flexible addition of tasks and missions. The tasks, such as navigation, speech recognition and gestures, are based on ROS~2 actions, which provide continuous feedback and allow a running task to be interrupted at any time~\cite{ros2}. The Task Manager was implemented in two versions: an asynchronous version and one based on behaviour trees~\cite{behaviourtree}. The two versions were implemented using the Python packages \texttt{asyncio}~\cite{asyncio} and \texttt{py\_trees}~\cite{pytrees}, respectively.
+
+        The missions are composed of a series of tasks, each of which receives parameters according to its goal. Each task can be given a predefined priority, which determines its retry behaviour: LOW tasks are discarded after a failure, MID tasks are retried after a pause, HIGH tasks are retried immediately up to a user-defined number of attempts, and CRITICAL tasks cancel the mission once all attempts have failed. The progress of the mission is displayed in the terminal. The behaviour tree variant also allows a chosen mission to be visualized as a graph, which serves as a helpful tool for troubleshooting~\cite{dotgraph}. Both variants were validated in a simulated environment in Isaac Sim~\cite{isaacsim}. They behave equivalently under normal conditions but differ in their error propagation.
+
+    \newpage 
+
+    \pdfbookmark[1]{Human Robot Interaction}{Human Robot Interaction}
+
+    \subsection{Human Robot Interaction}
+
+    	\subsubsection{Human Robot Interface}
+
+            The robot's head contains a display that shows two stylized eyes. Their size, shape, and blinking change with the robot's emotional state. The eyes follow the operator by shifting according to the person's position. We chose this gaze-following design because social gaze is a central cue in human-robot interaction~\cite{admoni2017}, and robot faces that follow a person's gaze have been rated as more engaging, more human-like, and more likable~\cite{willemse2018}. When spoken answer is not possible or not understood, the display switches to a yes/no question or an on-screen keyboard for free text input. Requiring explicit confirmation before executing an uncertain action has been shown to increase user trust in the robot~\cite{heriotwatt2023}. Gestures further support natural interaction.~\cite{salem2011}. The robot uses pointing gestures to direct attention to relevant objects or locations, and waving to initiate or conclude an interaction. All gestures are synchronized with speech and gaze to avoid ambiguity, as multi-modal communication combining verbal and gestural cues has been shown to improve perceived naturalness in human robot interaction~\cite{salem2011}~\cite{mutlu2009}.
+
+        \subsubsection{Speech Integration}
+
+            The robot's speech capabilities are based on existing software components from the open-source pib-backend project~\cite{pibbackend}, avoiding the need to reimplement established speech processing functionality. The original pib-backend architecture relies on cloud-based Large Language Models for language processing, which will not be incorporated, as the robot is meant to function entirely without an internet connection.The speech pipeline consists of speech recognition, language processing and speech synthesis. Incoming speech is transcribed locally using faster-whisper~\cite{whisper}. Processing text can be done by locally hosted LLMs running through Ollama~\cite{ollama} and responses are converted into speech using Supertonic 3~\cite{supertonic3}. All models run locally on the robot's main computer, an NVIDIA Jetson Thor. The speech components are integrated into the team's task management system. Each functionality can be invoked independently as required by the current mission, allowing speech recognition, language processing and speech synthesis to be flexibly combined with other robot tasks.
+
+    \pdfbookmark[1]{Object Detection}{Object Detection}
+
+    \subsection{Object Detection}
+
+        The object detection model was developed using YOLOv8n~\cite{Redmon2016}, provided by the Ultralytics framework~\cite{ultralytics_yolov8}. A custom dataset containing 26 object classes was created based on the requirements of the RoboCup@Home competition. To expand the range of detactable objects, selected classes were supplemented with data from the COCO dataset~\cite{coco_dataset}. A pretrained YOLOv8n model was then fine-tuned on the resulting dataset. YOLOv8n was selected due to its balance between detection accuracy and inference speed. The evaluation of the model showed a precision of 0.59, a recall of 0.58, and a mean Average Precision (mAP@0.5) of 0.61. These metrics provide an indication of the model’s ability to detect the target objects and correctly classify them.
+        
 \newpage
 
 \section{Hardware}
@@ -233,9 +226,9 @@
 
     \subsection{Mobile Platform}
 
-        Georg is equipped with a four-wheel Mecaum drive system, allowing omnidirectional movement. The wheels have a diameter of 95~mm andare driven by retained FAUBLABER motors~\cite{faulhaber3272,faulhaberIE3} via a belt drive. The wheel assembly uses a fixed-bearing arrangement combined with a one-sided pendulum axle. This mechanical configuration helps maintaining wheel-ground contact when driving over minor floor irregularities. The mobile base is controlled by an EduArt Kinematics Kit (KIM)~\cite{eduartKinematicsKit}, which integrates the motor controllers and power supply into a compact system. Communication with the motor control system is established via CAN bus.
+        Georg is equipped with a four-wheel Mecaum drive system, allowing omnidirectional movement. The wheels driven by retained FAUBLABER motors~\cite{faulhaber3272,faulhaberIE3} via a belt drive. The wheel assembly uses a fixed-bearing arrangement combined with a one-sided pendulum axle. This mechanical configuration helps maintaining wheel-ground contact when driving over minor floor irregularities. The mobile base is controlled by an EduArt Kinematics Kit (KIM)~\cite{eduartKinematicsKit}, developed by a company based in the Nuremberg metropolitan region, which integrates the motor controllers and power supply into a compact system. Communication with the motor control system is established via CAN bus.
 
-        For autonomous navigation, Georg uses ROS~2 in combination with the Navigation2 (Nav2) framework~\cite{nav2}. The environment is sensed by two SICK TIM571--2050101 LiDAR sensors~\cite{sickTiM571}, both of which are used for navigation. Their mounting positions are configured within the ROS~2 system to provide the required sensor pose information. Mapping and localization are based on the SLAM Toolbox~\cite{slamToolbox}, which is integrated into the navigation architecture. Together, the LiDAR sensors, SLAM Toolbox and Nav2 provide the core components for environment perception, map generation and autonomous navigation.
+        Georg uses the Navigation2 (Nav2) framework~\cite{nav2} for autonomous navigation. The environment is sensed by two SICK LiDAR sensors~\cite{sickTiM571}, both of which are used for navigation. Their mounting positions are configured within the ROS~2 system to provide the required sensor pose information. Mapping and localization are based on the SLAM Toolbox~\cite{slamToolbox}, which is integrated into the navigation architecture. Together, the LiDAR sensors, SLAM Toolbox and Nav2 provide the core components for robots's localization, map generation and autonomous navigation.
 
 \section{Research}
 
@@ -245,9 +238,9 @@
 
         Dexterous grasping is a complex task for humanoid robots, as it must determine how, where and how strong to grip an object without colliding with its surroundings. This becomes particularly demanding, when using an anthropomorphic hand instead of a specialized gripper, which only has fraction of degrees of freedom (DoF) of an anthropomorphic hand.
 
-        The $\mathcal{D(R,O)}$ Grasp Model~\cite{wei2025mathcaldrograspunifiedrepresentation} is an interaction-centric approach to dexterous grasp generation. It takes an object point cloud and the description of an robot hand as input and calculates the point-to-point matrix $\mathcal{D(R,O)}$ between the points of the robot R and the object O. This can be done for a number of hands at once. Output is a list of joint poses for every joint of the hand. 
+        The $\mathcal{D(R,O)}$ Grasp Model~\cite{wei2025mathcaldrograspunifiedrepresentation} is an interaction-centric approach to dexterous grasp generation. Interaction-centric means, that it takes an object point cloud and the point cloud of an robot hand as input and calculates the point-to-point matrix between the points of the robot $\mathcal{R}$ and the object $\mathcal{O}$. This can be done for a number of hands at once. Output is a list of joint poses for every joint of the hand. 
 
-        Since the $\mathcal{D(R,O)}$ Grasp Model does not take environmental or kinematic restrictions into account, cuRobos inverse kinematic planners xxx CITE XXX are used to postprocess the results of the grasp model. Therefore the successful grasps are loaded and used as goal poses for parallel inverse kinematic solving against an RGB-D image of the real scene. All grasp poses, which would provide a stable grasp but are not reachable through the robots kinematic constraints or the environment of the object are discarded. The decision about how to choose a goal pose for the robot from the results of cuRobo is still pending.
+        Since the $\mathcal{D(R,O)}$ Grasp Model does not take environmental or kinematic restrictions into account, cuRobo is used to postprocess the results of the grasp model~\cite{sundaralingam2026curobov2dynamicsawaremotiongeneration}. Therefore the successful grasps are loaded and used as goal poses for parallel collison-free inverse kinematic solving against an RGB-D image of the real scene. All grasp poses, which would provide a stable grasp but are not reachable through the robots kinematic constraints or the environment of the object are discarded. The decision about how to choose a goal pose for the robot from the results of cuRobo is still pending.
     
     \newpage
 
@@ -255,17 +248,32 @@
 
     \subsection{Printable force sensor technologies}
 
-        Tactile feedback plays an important role in robotic object manipulation, making tactile sensors a promising technology for enhancing a robot hand's interaction capabilities. One approach to providing tactile feedback is to integrate sensors into a flexible glove worn by the robot. To this end, printable capacitive sensor technologies are being investigated, as they offer the flexibility required to accommodate finger movements. Capacitive sensing is selected due to its high sensitivity, particularly in detecting small pressure variations~\cite{Andreas_flexible_pressure_sensor_basics}, making it suitable for detecting subtle contact interactions. The mutual capacitance principle is employed in a matrix configuration~\cite{Andreas_mutual_capacitance_matrix}, enabling spatially resolved contact detection across the sensor surface~\cite{Andreas_mutual_capacitance_vs_self_capacitance}.
+        Tactile feedback plays an important role in object manipulation, making tactile sensors a promising technology for enhancing a robot hand's interaction capabilities. One approach to providing tactile feedback is to integrate sensors into a flexible glove worn by the robot. To achieve this, printable capacitive sensor technologies are being investigated, as they offer the flexibility required to accommodate finger movements. Capacitive sensing is selected due to its high sensitivity, particularly in detecting small pressure variations~\cite{Andreas_flexible_pressure_sensor_basics}, making it suitable for detecting subtle contact interactions. The mutual capacitance principle is employed in a matrix configuration~\cite{Andreas_mutual_capacitance_matrix}, enabling spatially resolved contact detection across the sensor surface~\cite{Andreas_mutual_capacitance_vs_self_capacitance}.
 
         Initial capacitive sensing elements have already been fabricated and demonstrated the basic functionality of the mutual capacitance principle. Building on these initial results, further investigations focus on optimizing sensor geometries and materials to improve sensing performance. Once optimized, the sensing elements will be integrated into the robot's hand to evaluate their functionality under practical manipulation conditions. Subsequent development focuses on acquiring, processing, and evaluating the sensor data. The overall objective is to develop a flexible tactile sensing system capable of detecting whether and where the robot's hand makes contact with an object.
 
-\section{Conclusion}
+\section{Future developments}
 
-    Team autonOhm Dahoam is developing Georg, a humanoid robot based on the open-source pib platform to create a robotic system for domestic environments. The team combines the existing humanoid upper-body platform with custom hardware and software extensions. In cooperation with isento, we aim to support regional developments in mobile robotics and AI applicatons.
+    To further improve the robot's capabilities and adapt to the challenges of RoboCup, several further developments are pending. These improvements address perception, human-robot interaction, manipulation, and task planning.
+
+    \begin{itemize}[nosep]
+        \item World Model for Object Recognition: We are developing a world model to improve object recognition. The goal is to provide the robot with a more comprehensive representation of its environment and enable more reliable object detection and interaction.
+        \item Improved Audio System: New speakers are being integrated to enhance audio output and improve communication during human-robot interaction.
+        \item Redesigned Robot Head: A new head design is under development, featuring a revised microphone arrangement for improved audio perception and an additional rear cover.
+        \item Improved Arm Design: The robot arms are being redesigned to guide the tendon-driven actuation mechanisms closer to the arms. This is intended to improve mechanical integration and optimize the overall arm design.
+        \item LLM-based Task Manager: We are investigating the integration of a Large Language Model into the task manager. This is intended to improve high-level task interpretation, planning, and the robot's ability to handle more complex instructions.
+        \item Enhanced Robot Hand: We are evaluating a new hand design with an increased number of degrees of freedom. This provides more dexterity and enable more versatile object manipulation.
+    \end{itemize}
+
+    \newpage
+
+    These ongoing developments are part of our continuous effort to improve the robot's perception, interaction, and manipulation capabilities. While some concepts are still under evaluation, they represent important steps towards a more capable and versatile RoboCup@Home platform.
+
+\section{Conclusion}
+    
+    Team autonOhm Dahoam is developing Georg, a humanoid robot based on the open-source pib platform to create a robotic system for domestic environments. The team combines the existing humanoid upper-body platform with custom hardware and software extensions to fulfill the requirements of the RoboCup @Home. In cooperation with isento, we aim to support regional developments in mobile robotics and AI applicatons.
 
     The hardware development focuses on an omnidirectional mobile platform and an adjustable lower-body mechanism to extend the robot's mobility and workspace. On the software side, a modular ROS~2-based architecture integrates autonomous navigation, task management, multimodal human-robot interaction, and object detection. Complementary research efforts address dexterous grasp generation and flexible tactile sensing to improve object manipulation capabilities. Through these combined efforts, we aim to further develop Georg into a versatile domestic assistance robot. RoboCup@Home 2027 provides an opportunity to demonstrate the developed capabilities, evaluate the system in practical scenarios, and pursue this vision further.
-
-\newpage
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -287,7 +295,5 @@
 \robospecs{}
 \input{RobotDescriptionGeorg}
 \input{TeamDescriptionAutonOhmDahoam}
-
-\nocite{*}
 
 \end{document}  

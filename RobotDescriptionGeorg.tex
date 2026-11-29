@@ -28,7 +28,7 @@
 			\end{itemize}
 	        \item Legs: Static leg, ongoing development to individual lifting mechanic with 3 DOF
 	        \item Base: 4-wheeled mecanum drive
-	        \item 24~V/12.5~Ah lithium ion battery
+	        \item 24~V/12.5~Ah lithium ion accumulator
 	    \end{itemize}
 		\vspace{3mm}
 		\textbf{Electronics:}
@@ -62,11 +62,11 @@
 	\textbf{Operating Sofware:}
 	\begin{itemize}[nosep]
         \item Main OS:~Kubuntu 24.04 (Jetpack)
-        \item Base software: pib-backend v0.7
+        \item Base software: pib-backend v0.7, pib-sdk 0.9
+        \item Programming language: Python
 		\item ROS version: ROS~2 Jazzy
         \item Navigation: Nav2, SLAM Toolbox
         \item Package communication: Docker and Docker Compose
-        \item Programming language: Python, Python asyncio
         \item Task management: py\_trees
     \end{itemize}
 
@@ -81,9 +81,9 @@
     \end{itemize}~\par
 	\textbf{Simulation and Manipulation:}
     \begin{itemize}[nosep]
-        \item Simulation environments: NVIDIA Isaac Sim, NVIDIA Isaac Lab
+        \item Simulation environments: NVIDIA Isaac Sim, NVIDIA Isaac Lab, mujoco
         \item CAPS (Control-Aware Policy Smoothing)
         \item Actuator torque constraints: PID Lagrangian
         \item Grasp Model for dexterous grasp generation: $\mathcal{D(R,O)}$ Grasp
-        \item Inverse kinematics and grasp pose filtering: cuRobo
+        \item Inverse kinematics and grasp pose filtering: cuRobo V2
 	\end{itemize}
