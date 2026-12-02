@@ -3,21 +3,15 @@
 \pdfbookmark[1]{Robot Hardware Description}{Robot Hardware Description}
 
 \section*{Robot Hardware Description}\label{sec:annex}
-	
-% In this section briefly describe the software and hardware of the robot
-
-	\setlength\intextsep{0pt}
-
-	The robot's structure is as follows:
-
-	\begin{minipage}[t]{0.48\textwidth}
+	\vspace{-4mm}
+	%\setlength\intextsep{0pt}
+	\begin{minipage}[t]{0.55\textwidth}
 		\vspace{0pt}
 		\textbf{Dimensions:}
 		\begin{itemize}[nosep]
-			\item Height: 170 cm
-			\item Weight: 45~kg
+			\item Height: 170~cm
+			\item Weight: 35~kg
 		\end{itemize}
-		\vspace{3mm}
 		\textbf{Hardware:}
 	    \begin{itemize}[nosep]
 	        \item Upper body: Open-source platform pib4\#advanced
@@ -28,37 +22,39 @@
 			\end{itemize}
 	        \item Legs: Static leg, ongoing development to individual lifting mechanic with 3 DOF
 	        \item Base: 4-wheeled mecanum drive
-	        \item 24~V/12.5~Ah lithium ion accumulator
+	        \item 24V/12.5Ah lithium ion accumulator
 	    \end{itemize}
-		\vspace{3mm}
-		\textbf{Electronics:}
+		%\textbf{Electronics:}
 		\begin{itemize}[nosep]
 			\item Main processor: NVIDIA Jetson Thor
 			\item Microphone: Seeed Studio reSpeaker XMOS XVF3000
-			\item Display: Elecrow 7 inch LCD touch display
+			\item Display: Elecrow 7 inch touch display
 			\item Speakers: 2 HEANTTV C1 computer speakers
 		\end{itemize}
-	\end{minipage}
-	\begin{minipage}[t]{0.48\textwidth}
-		\vspace{0pt}
-	    \centering
-	    \includegraphics[width = 0.8\linewidth, angle = 0]{images/Georg_gesamt.jpg}
-	    \captionof{figure}{Robot Georg}\label{fig:Georg_gesamt}
-	\end{minipage}
-
-	\vspace{3mm}
-	
-	\begin{minipage}[t]{0.98\textwidth}
-		\textbf{Sensors:}
+		%\textbf{Sensors:}
 		\begin{itemize}[nosep]
 			\item 2D base navigation: 2 SICK TIM571-2050101 2D LiDAR sensors
 			\item Face camera: Luxonis OAK-D Lite
 			\item Chest camera: Luxonis OAK 4 D Pro (planned to use)
 		\end{itemize}
 	\end{minipage}
+	\begin{minipage}[t]{0.45\textwidth}
+		\vspace{0pt}
+	    \centering
+	    \includegraphics[width = 0.85\linewidth, angle = 0]{images/Georg_gesamt.jpg}
+	    \captionof{figure}{Robot Georg}\label{fig:Georg_gesamt}
+	\end{minipage}
+	%\begin{minipage}[t]{0.98\textwidth}
+	%	%\textbf{Sensors:}
+	%	\begin{itemize}[nosep]
+	%		\item 2D base navigation: 2 SICK TIM571-2050101 2D LiDAR sensors
+	%		\item Face camera: Luxonis OAK-D Lite
+	%		\item Chest camera: Luxonis OAK 4 D Pro (planned to use)
+	%	\end{itemize}
+	%\end{minipage}
 
 \section*{Robot's Software Description}
-
+	\vspace{-1mm}
 	\textbf{Operating Sofware:}
 	\begin{itemize}[nosep]
         \item Main OS:~Kubuntu 24.04 (Jetpack)
@@ -69,21 +65,16 @@
         \item Package communication: Docker and Docker Compose
         \item Task management: py\_trees
     \end{itemize}
-
-	\newpage
-
 	\textbf{AI models:}
 	    \begin{itemize}[nosep]
-        \item Object detection: YOLOv8n from Ultralytics Framework
+        \item Object detection: YOLOv6, YOLOv8n
         \item Spech recognition: faster-whisper
         \item Speech synthesis: Supertonic 3
         \item Local LLM inference: Ollama
-    \end{itemize}~\par
+    \end{itemize}
 	\textbf{Simulation and Manipulation:}
     \begin{itemize}[nosep]
         \item Simulation environments: NVIDIA Isaac Sim, NVIDIA Isaac Lab, mujoco
-        \item CAPS (Control-Aware Policy Smoothing)
-        \item Actuator torque constraints: PID Lagrangian
         \item Grasp Model for dexterous grasp generation: $\mathcal{D(R,O)}$ Grasp
         \item Inverse kinematics and grasp pose filtering: cuRobo V2
 	\end{itemize}
