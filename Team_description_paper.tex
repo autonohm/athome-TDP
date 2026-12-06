@@ -73,6 +73,7 @@
 
 \title{AutonOhm Dahoam Team Description Paper}
 \author{Andreas Funk \and Elena Schnele \and Viktor Petrenko \and Lea Kempf \and Sam Pelz \and Franz Schirmer \and Guiseppe Carpenzano \and Christoph Ruff \and Efekan Cam}
+\date{December 4, 2026}
 
 \begin{document}
 
@@ -82,7 +83,7 @@
        \centering
 	    Laboratory for mobile robotics Ohm Innovation Center\\Nuremberg Institute of Technology
        \href{https://www.th-nuernberg.de/en/faculties/efi/research/laboratories-actively-involved-in-research/mobile-robotics/robocup-home/}
-   	    {\texttt{https://www.th-nuernberg.de/en/faculties/efi/research/\allowbreak laboratories-actively-involved-in-research/\allowbreak mobile-robotics/robocup-home/}}
+   	    {\texttt{https://www.th-nuernberg.de/en/faculties/efi/research/\allowbreak~laboratories-actively-involved-in-research/\allowbreak~mobile-robotics/robocup-home/}}
     }
 
 \begin{abstract}
@@ -101,7 +102,7 @@
     
     The robot is based on the open-source platform pib developed by isento in Nuremberg and consists of a humanoid upper body equipped with articulated arms and hands. However, it lacks autonomous mobility and the ability to adjust its working height, which limits its applicability in typical household environments. Our development therefore focuses on extending the platform with a mobile base and a human-like lower-body mechanism. These modifications aim to expand the robot's workspace and enable it to interact with objects at different heights, ranging from floor level to elevated surfaces. Our long-term vision is to develop an assistance robot capable of supporting people in typical domestic environments.
 
-    Beyond these mechanical extensions, we focus on integrating the capabilities required for domestic service robotics into a coherent system. Our approach combines a modular ROS 2-based software architecture with autonomous navigation, multimodal human-robot interaction, and environmental perception. In parallel, our research addresses dexterous object manipulation through grasp generation and the development of a flexible tactile sensing technology. These research efforts aim to improve the robot's ability to interact with objects and perform manipulation tasks in unstructured environments.
+    Beyond these mechanical extensions, we focus on integrating the capabilities required for domestic service robotics into a coherent system. Our approach combines a modular ROS2-based~\cite{ros2} software architecture with autonomous navigation, multimodal human-robot interaction, and environmental perception. In parallel, our research addresses dexterous object manipulation through grasp generation and the development of a flexible tactile sensing technology. These research efforts aim to improve the robot's ability to interact with objects and perform manipulation tasks in unstructured environments.
 
 \section{Software}
 
@@ -153,7 +154,7 @@
 
     \subsection{Task manager}
 
-        The ROS~2-based~\cite{ros2} task manager has been implemented to allow a modular and flexible addition of tasks and missions. The tasks, such as navigation, speech recognition and gestures, are based on ROS~2 actions, which provide continuous feedback and allow a running task to be interrupted at any time~\cite{ros2}. The task manager was implemented in two versions: an asynchronous version and one based on behaviour trees~\cite{behaviourtree}. The two versions were implemented using the Python packages \texttt{asyncio}~\cite{asyncio} and \texttt{py\_trees}~\cite{pytrees}, respectively.
+        The ROS~2-based task manager has been implemented to allow a modular and flexible addition of tasks and missions. The tasks, such as navigation, speech recognition and gestures, are based on ROS~2 actions, which provide continuous feedback and allow a running task to be interrupted at any time~\cite{ros2}. The task manager was implemented in two versions: an asynchronous version and one based on behaviour trees~\cite{behaviourtree}. The two versions were implemented using the Python packages \texttt{asyncio}~\cite{asyncio} and \texttt{py\_trees}~\cite{pytrees}, respectively.
 
         The missions are composed of a series of tasks, each of which receives parameters according to its goal. Each task can be given a predefined priority, which determines its retry behaviour: LOW tasks are discarded after a failure, MID tasks are retried after a pause, HIGH tasks are retried immediately up to a user-defined number of attempts, and CRITICAL tasks cancel the mission once all attempts have failed. The progress of the mission is displayed in the terminal. The behaviour tree variant also allows a chosen mission to be visualized as a graph, which serves as a helpful tool for troubleshooting~\cite{dotgraph}. Both variants were validated in a simulated environment in Isaac Sim~\cite{isaacsim}. They behave equivalently under normal conditions but differ in their error propagation.
 
@@ -163,7 +164,7 @@
 
     	\subsubsection{Human Robot Interface}
 
-            The robot's head contains a display that shows two stylized eyes. Their size, shape, and blinking change with the robot's emotional state. The eyes follow the operator by shifting according to the person's position. We chose this gaze-following design because social gaze is a central cue in human-robot interaction~\cite{admoni2017}, and robot faces that follow a person's gaze have been rated as more engaging, more human-like, and more likable~\cite{willemse2018}. When spoken answer is not possible or not understood, the display switches to a yes/no question or an on-screen keyboard for free text input. Requiring explicit confirmation before executing an uncertain action has been shown to increase user trust in the robot~\cite{heriotwatt2023}. Gestures further support natural interaction.~\cite{salem2011}. The robot uses pointing gestures to direct attention to relevant objects or locations, and waving to initiate or conclude an interaction. All gestures are synchronized with speech and gaze to avoid ambiguity, as multi-modal communication combining verbal and gestural cues has been shown to improve perceived naturalness in human robot interaction~\cite{salem2011}~\cite{mutlu2009}.
+            The robot's head contains a display that shows two stylized eyes. Their size, shape, and blinking change with the robot's emotional state. The eyes and the head follow the operator by shifting according to the person's position. We chose this gaze-following design because social gaze is a central cue in human-robot interaction~\cite{admoni2017}, and robot faces that follow a person's gaze have been rated as more engaging, more human-like, and more likable~\cite{willemse2018}. When spoken answer is not possible or not understood, the display switches to a yes/no question or an on-screen keyboard for free text input. Requiring explicit confirmation before executing an uncertain action has been shown to increase user trust in the robot~\cite{heriotwatt2023}. Gestures further support natural interaction~\cite{salem2011}. The robot uses pointing gestures to direct attention to relevant objects or locations, and waving to initiate or conclude an interaction. All gestures are synchronized with speech and gaze to avoid ambiguity, as multi-modal communication combining verbal and gestural cues has been shown to improve perceived naturalness in human robot interaction~\cite{salem2011}~\cite{mutlu2009}.
 
         \subsubsection{Speech Integration}
 
@@ -240,7 +241,7 @@
 
 \section{Pending developments for RoboCup@Home}
 
-    To further improve the robot's capabilities and adapt to the challenges of RoboCup, several further developments are pending. These improvements address perception, human-robot interaction, manipulation, and task planning.
+    To further improve the robot's capabilities and adapt to the RoboCup challenges, several further developments are pending. These improvements address perception, human-robot interaction, manipulation, and task planning.
 
     \begin{itemize}[nosep]
         \item World model for object recognition: We are developing a world model to improve object recognition. The goal is to provide the robot with a more comprehensive representation of its environment and enable more reliable object detection and interaction.
@@ -256,7 +257,7 @@
 
 \section{Conclusion}
     
-    Team autonOhm Dahoam is developing Georg, a humanoid robot based on the open-source pib platform to create a robotic system for domestic environments. The team combines the existing humanoid upper-body platform with custom hardware and software extensions to fulfill the requirements of the RoboCup @Home. In cooperation with isento, we aim to support regional developments in mobile robotics and AI applicatons.
+    Team autonOhm Dahoam is developing Georg, a humanoid robot based on the open-source pib platform to create a robotic system for domestic environments. The team combines the existing humanoid upper-body platform with custom hardware and software extensions to fulfill the requirements of the RoboCup @Home. In cooperation with isento, we aim to support regional open-source developments in mobile robotics and AI applicatons.
 
     The hardware development focuses on an omnidirectional mobile platform and an adjustable lower-body mechanism to extend the robot's mobility and workspace. On the software side, a modular ROS~2-based architecture integrates autonomous navigation, task management, multimodal human-robot interaction, and object detection. Complementary research efforts address dexterous grasp generation and flexible tactile sensing to improve object manipulation capabilities. Through these combined efforts, we aim to further develop Georg into a versatile domestic assistance robot. RoboCup@Home 2027 provides an opportunity to demonstrate the developed capabilities, evaluate the system in practical scenarios, and pursue this vision further.
 

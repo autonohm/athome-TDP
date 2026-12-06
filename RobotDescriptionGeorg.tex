@@ -24,16 +24,14 @@
 	        \item Base: 4-wheeled mecanum drive
 	        \item 24V/12.5Ah lithium ion accumulator
 	    \end{itemize}
-		%\textbf{Electronics:}
 		\begin{itemize}[nosep]
-			\item Main processor: NVIDIA Jetson Thor
+			\item Main computer: NVIDIA Jetson Thor
 			\item Microphone: Seeed Studio reSpeaker XMOS XVF3000
 			\item Display: Elecrow 7 inch touch display
 			\item Speakers: 2 HEANTTV C1 computer speakers
 		\end{itemize}
-		%\textbf{Sensors:}
 		\begin{itemize}[nosep]
-			\item 2D base navigation: 2 SICK TIM571-2050101 2D LiDAR sensors
+			\item 2D base navigation: 2 SICK TIM571--2050101 2D LiDAR sensors
 			\item Face camera: Luxonis OAK-D Lite
 			\item Chest camera: Luxonis OAK 4 D Pro (planned to use)
 		\end{itemize}
@@ -44,14 +42,6 @@
 	    \includegraphics[width = 0.85\linewidth, angle = 0]{images/Georg_gesamt.jpg}
 	    \captionof{figure}{Robot Georg}\label{fig:Georg_gesamt}
 	\end{minipage}
-	%\begin{minipage}[t]{0.98\textwidth}
-	%	%\textbf{Sensors:}
-	%	\begin{itemize}[nosep]
-	%		\item 2D base navigation: 2 SICK TIM571-2050101 2D LiDAR sensors
-	%		\item Face camera: Luxonis OAK-D Lite
-	%		\item Chest camera: Luxonis OAK 4 D Pro (planned to use)
-	%	\end{itemize}
-	%\end{minipage}
 
 \section*{Robot's Software Description}
 	\vspace{-1mm}
@@ -59,7 +49,7 @@
 	\begin{itemize}[nosep]
         \item Main OS:~Kubuntu 24.04 (Jetpack)
         \item Base software: pib-backend v0.7, pib-sdk 0.9
-        \item Programming language: Python
+        \item Programming language: Python, Rust, C++
 		\item ROS version: ROS~2 Jazzy
         \item Navigation: Nav2, SLAM Toolbox
         \item Package communication: Docker and Docker Compose
